@@ -1,14 +1,11 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState } from "react";
 import Layout from "@/components/Layout";
 import heroReal from "@/assets/hero-real.jpg";
 import piscina from "@/assets/piscina.jpg";
 import piscinaNoite3 from "@/assets/piscina-noite-3.jpg";
-import quartoT1 from "@/assets/quarto-t1.jpg";
-import quartoT2 from "@/assets/quarto-t2.jpg";
 import salaAmpla from "@/assets/sala-ampla.jpg";
-import camaKing from "@/assets/cama-king.jpg";
 import cozinha2 from "@/assets/cozinha-2.jpg";
 import fotoArtistica from "@/assets/foto-artistica.png";
 import restauranteImg from "@/assets/Restaurante.png";
@@ -17,40 +14,16 @@ import bilenePraia from "@/assets/bilene-praia.jpg";
 import restauranteNovo from "@/assets/restaurante-novo.png";
 import principal from "@/assets/principal.png";
 import disco from "@/assets/disco.jpg";
-import { Home, UtensilsCrossed, Waves, Search, ArrowRight, Star, ChefHat, Loader2, Camera } from "lucide-react";
+import { Home, UtensilsCrossed, Waves, Search, ArrowRight, Star, ChefHat, Camera } from "lucide-react";
 import { Link } from "react-router-dom";
 import { blogPosts } from "./BlogData";
 import { toast } from "sonner";
-import RoomCard from "@/components/RoomCard";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { supabase } from "@/integrations/supabase/client";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-interface RoomAvailability {
-  id: string;
-  name: string;
-  type: string;
-  price_per_night: number;
-  description: string;
-  total_quantity: number;
-  available_count: number;
-}
-
+import { createBookingUrl } from "@/lib/booking";
 const Index = () => {
   const { t } = useLanguage();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [roomType, setRoomType] = useState("all");
-  const [isSearching, setIsSearching] = useState(false);
-  const [results, setResults] = useState<RoomAvailability[]>([]);
-  const resultsRef = useRef<HTMLDivElement>(null);
-
   const today = new Date().toISOString().split('T')[0];
 
   const testimonials = [
@@ -71,83 +44,13 @@ const Index = () => {
     }
   ];
 
-  const checkAvailability = async () => {
-    const accommodationName =
-      roomType === "T1"
-        ? "Casa T1"
-        : roomType === "T2"
-        ? "Casa T2"
-        : roomType === "Quarto"
-        ? "Quarto Suite"
-        : "Qualquer acomodação";
-
-    const msg = checkIn && checkOut
-      ? `Olá! Gostaria de verificar a disponibilidade na Residencial Paraíso Bilene:\n📅 Check-in: ${checkIn}\n📅 Check-out: ${checkOut}\n🏠 Acomodação: ${accommodationName}`
-      : `Olá! Gostaria de verificar a disponibilidade de acomodações na Residencial Paraíso Bilene.`;
-
-    window.open(`https://wa.me/258877302100?text=${encodeURIComponent(msg)}`, "_blank");
-
-    if (!checkIn || !checkOut) {
-      toast.info("A encaminhar para o WhatsApp (+258 87 730 2100) para verificar disponibilidade...");
+  const checkAvailability = () => {
+    if (!checkIn || !checkOut || checkOut <= checkIn) {
+      toast.info("Selecione datas válidas de check-in e check-out.");
       return;
     }
 
-    setIsSearching(true);
-    
-    try {
-      let query = supabase.from('rooms').select('*');
-      if (roomType !== 'all') {
-        query = query.eq('type', roomType);
-      }
-      const { data: rooms, error: roomsError } = await query;
-      if (roomsError) throw roomsError;
-
-      const { data: reservations, error: resError } = await supabase
-        .from('reservations')
-        .select('room_id')
-        .filter('check_in', 'lt', checkOut)
-        .filter('check_out', 'gt', checkIn)
-        .eq('status', 'confirmed');
-
-      if (resError) throw resError;
-
-      const availability = rooms.map(room => {
-        const occupiedCount = reservations.filter(r => r.room_id === room.id).length;
-        return {
-          ...room,
-          available_count: room.total_quantity - occupiedCount
-        };
-      });
-
-      setResults(availability);
-      
-      setTimeout(() => {
-        resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-
-    } catch (error) {
-      console.error("Erro ao verificar disponibilidade:", error);
-      toast.error("Erro ao verificar disponibilidade. Tente novamente.");
-    } finally {
-      setIsSearching(false);
-    }
-  };
-
-  const handleBook = (roomName: string) => {
-    const msg = `Olá! Gostaria de reservar:\n🏠 ${roomName}\n📅 Check-in: ${checkIn}\n📅 Check-out: ${checkOut}`;
-    window.open(`https://wa.me/258877302100?text=${encodeURIComponent(msg)}`, "_blank");
-  };
-
-  const getRoomImage = (type: string) => {
-    if (type === 'T1') return camaKing;
-    if (type === 'T2') return quartoT2;
-    return quartoT1;
-  };
-
-  const getAmenities = (type: string) => {
-    const base = ["Wi-Fi Grátis", "Ar Condicionado", "Segurança 24h"];
-    if (type === 'T1' || type === 'T2') return [...base, "Cozinha Equipada", "Sala de Estar"];
-    return [...base, "WC Privativo"];
+    window.open(createBookingUrl(checkIn, checkOut), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -171,7 +74,7 @@ const Index = () => {
           {/* Search Bar */}
           <div className="max-w-5xl mx-auto bg-white shadow-2xl p-4 md:p-2 rounded-2xl md:rounded-full animate-slide-up-delayed">
             <div className="flex flex-col md:flex-row items-center gap-4 md:gap-2">
-              <div className="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-2 w-full px-2 md:px-4">
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-2 w-full px-2 md:px-4">
                 <div className="flex flex-col items-start py-1 md:py-2">
                   <label className="text-[10px] font-bold uppercase text-gray-400 tracking-widest mb-1">{t('search.checkin')}</label>
                   <input 
@@ -190,61 +93,17 @@ const Index = () => {
                     onChange={(e) => setCheckOut(e.target.value)}
                   />
                 </div>
-                <div className="flex flex-col items-start py-1 md:py-2 sm:border-l border-gray-100 sm:pl-4">
-                  <label className="text-[10px] font-bold uppercase text-gray-400 tracking-widest mb-1">{t('search.type')}</label>
-                  <Select onValueChange={setRoomType} defaultValue="all">
-                    <SelectTrigger className="w-full bg-transparent border-none p-0 h-auto text-sm font-bold focus:ring-0 shadow-none text-left">
-                      <SelectValue placeholder={t('search.placeholder')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Todos os tipos</SelectItem>
-                      <SelectItem value="T1">{t('search.t1')}</SelectItem>
-                      <SelectItem value="T2">{t('search.t2')}</SelectItem>
-                      <SelectItem value="Quarto">{t('search.room')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
               </div>
               <button 
                 onClick={checkAvailability}
-                disabled={isSearching}
                 className="bg-amber hover:bg-amber-dark text-accent-foreground px-10 py-4 rounded-xl md:rounded-full font-bold uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-2 w-full md:w-auto shadow-lg md:shadow-none"
               >
-                {isSearching ? <Loader2 className="animate-spin" size={16} /> : <><Search size={16} /> {t('search.button')}</>}
+                <><Search size={16} /> {t('search.button')}</>
               </button>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Results Section */}
-      {results.length > 0 && (
-        <section ref={resultsRef} className="py-24 bg-gray-50 scroll-mt-20">
-          <div className="container mx-auto px-6">
-            <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">Resultados para as suas datas</h2>
-              <p className="text-muted-foreground font-body">De {checkIn} até {checkOut}</p>
-              <div className="w-12 h-1 bg-amber mx-auto mt-4" />
-            </div>
-
-            <div className="max-w-5xl mx-auto">
-              {results.map((room) => (
-                <RoomCard 
-                  key={room.id}
-                  type={room.type}
-                  title={room.name}
-                  description={room.description}
-                  price={room.price_per_night}
-                  image={getRoomImage(room.type)}
-                  isAvailable={room.available_count > 0}
-                  onBook={() => handleBook(room.name)}
-                  amenities={getAmenities(room.type)}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Features Section */}
       <section className="py-24 bg-white">
