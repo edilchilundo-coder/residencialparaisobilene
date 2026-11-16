@@ -130,7 +130,7 @@ const Contactos = () => {
                     </div>
                     <div>
                       <h4 className="font-bold text-foreground font-body text-sm">Email</h4>
-                      <a href="mailto:info@paraisobilene.com" className="text-muted-foreground hover:text-amber transition font-body text-sm">info@paraisobilene.com</a>
+                      <a href="mailto:geral@paraisobilene.com" className="text-muted-foreground hover:text-amber transition font-body text-sm">geral@paraisobilene.com</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-4">

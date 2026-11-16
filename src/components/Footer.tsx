@@ -51,8 +51,8 @@ const Footer = () => {
                   +258 84 710 2100
                 </a>
               </div>
-              <a href="mailto:info@paraisobilene.com" className="flex items-center gap-3 text-muted-foreground text-sm hover:text-amber transition-colors">
-                <Mail size={16} className="text-amber" /> info@paraisobilene.com
+              <a href="mailto:geral@paraisobilene.com" className="flex items-center gap-3 text-muted-foreground text-sm hover:text-amber transition-colors">
+                <Mail size={16} className="text-amber" /> geral@paraisobilene.com
               </a>
               <div className="flex items-start gap-3 text-muted-foreground text-sm">
                 <MapPin size={16} className="text-amber mt-0.5 shrink-0" /> Praia do Bilene, Gaza, Moçambique
