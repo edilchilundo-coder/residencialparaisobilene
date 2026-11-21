@@ -33,11 +33,12 @@ import quartoCasal from "@/assets/quarto-casal.jpg";
 import salaNova from "@/assets/sala-nova.jpg";
 import openSpace from "@/assets/open-space.jpg";
 import camaKing from "@/assets/cama-king.jpg";
+import quartoSuiteNovo from "@/assets/quarto-suite-novo.jpg";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const t1Images = [t1Principal, t1, wcT1];
 const t2Images = [varanda, rpb47, quartoCasal, salaNova, openSpace];
-const quartoImages = [camaKing];
+const quartoImages = [quartoSuiteNovo];
 
 interface ImageSliderProps {
   images: string[];
