@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePath } from "@/lib/localizedRoutes";
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <footer className="section-darker py-16">
@@ -11,7 +12,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand */}
           <div>
-            <Link to="/" className="text-xl font-bold tracking-wider mb-4 inline-block">
+            <Link to={localizePath("/", language)} className="text-xl font-bold tracking-wider mb-4 inline-block">
               <span className="text-primary-foreground">RESIDENCIAL PARAÍSO</span>
               <span className="text-amber">BILENE</span>
             </Link>
@@ -32,7 +33,7 @@ const Footer = () => {
                 { label: t('nav.contacts'), path: "/contactos" },
                 { label: t('nav.about'), path: "/sobre-nos" },
               ].map((link) => (
-                <Link key={link.path} to={link.path} className="text-muted-foreground text-sm hover:text-amber transition-colors">
+                <Link key={link.path} to={localizePath(link.path, language)} className="text-muted-foreground text-sm hover:text-amber transition-colors">
                   {link.label}
                 </Link>
               ))}

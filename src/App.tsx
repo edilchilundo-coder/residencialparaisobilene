@@ -20,27 +20,36 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <LanguageProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/acomodacoes" element={<Acomodacoes />} />
-            <Route path="/restaurante" element={<Restaurante />} />
-            <Route path="/lazer" element={<Lazer />} />
-            <Route path="/galeria" element={<Galeria />} />
-            <Route path="/contactos" element={<Contactos />} />
-            <Route path="/sobre-nos" element={<SobreNos />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/blog/:id" element={<BlogPost />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </LanguageProvider>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <LanguageProvider>
+            <ScrollToTop />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/acomodacoes" element={<Acomodacoes />} />
+              <Route path="/restaurante" element={<Restaurante />} />
+              <Route path="/lazer" element={<Lazer />} />
+              <Route path="/galeria" element={<Galeria />} />
+              <Route path="/contactos" element={<Contactos />} />
+              <Route path="/sobre-nos" element={<SobreNos />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:id" element={<BlogPost />} />
+              <Route path="/en" element={<Index />} />
+              <Route path="/en/accommodations" element={<Acomodacoes />} />
+              <Route path="/en/restaurant" element={<Restaurante />} />
+              <Route path="/en/leisure" element={<Lazer />} />
+              <Route path="/en/gallery" element={<Galeria />} />
+              <Route path="/en/contact" element={<Contactos />} />
+              <Route path="/en/about-us" element={<SobreNos />} />
+              <Route path="/en/blog" element={<Blog />} />
+              <Route path="/en/blog/:id" element={<BlogPost />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+        </LanguageProvider>
+      </BrowserRouter>
+    </TooltipProvider>
   </QueryClientProvider>
 );
 

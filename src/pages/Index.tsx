@@ -20,8 +20,9 @@ import { blogPosts } from "./BlogData";
 import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { createBookingUrl } from "@/lib/booking";
+import { localizePath } from "@/lib/localizedRoutes";
 const Index = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
   const today = new Date().toISOString().split('T')[0];
@@ -155,7 +156,7 @@ const Index = () => {
           </div>
           <div className="text-center">
             <Link 
-              to="/galeria" 
+              to={localizePath("/galeria", language)}
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 font-bold uppercase tracking-widest text-xs hover:bg-amber hover:text-accent-foreground transition-all rounded-full shadow-lg"
             >
               <Camera size={16} /> Ver Galeria Completa
@@ -197,7 +198,7 @@ const Index = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {blogPosts.slice(0, 4).map((post) => (
-              <Link key={post.id} to="/blog" className="group bg-white border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+              <Link key={post.id} to={localizePath("/blog", language)} className="group bg-white border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
                 <div className="relative h-48 overflow-hidden bg-neutral-100">
                   <img src={post.image} alt={post.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   <div className="absolute top-3 left-3 bg-amber text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest">{post.category}</div>

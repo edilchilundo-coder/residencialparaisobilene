@@ -1,8 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, ReactNode } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getLanguageFromPath, localizePath, SiteLanguage } from '@/lib/localizedRoutes';
 
-type Language = 'pt' | 'en';
+type Language = SiteLanguage;
 
 interface LanguageContextType {
   language: Language;
@@ -13,7 +15,13 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>('pt');
+  const { pathname, search, hash } = useLocation();
+  const navigate = useNavigate();
+  const language = getLanguageFromPath(pathname);
+  const setLanguage = (nextLanguage: Language) => {
+    const nextPath = localizePath(pathname, nextLanguage);
+    if (nextPath !== pathname) navigate(`${nextPath}${search}${hash}`);
+  };
 
   const t = (path: string) => {
     const keys = path.split('.');

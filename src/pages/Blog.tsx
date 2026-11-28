@@ -8,8 +8,11 @@ import sunsetLoungeExt from "@/assets/sunset-lounge-exterior.webp";
 import quadBikingImg from "@/assets/quad-biking.jpg";
 import gastronomiaImg from "@/assets/gastronomia.jpg";
 import { blogPosts } from "./BlogData";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePath } from "@/lib/localizedRoutes";
 
 const Blog = () => {
+  const { language } = useLanguage();
   return (
     <Layout>
       <PageHeader title="Blog do Paraíso" subtitle="Dicas e experiências para tornar a sua estadia inesquecível" />
@@ -19,7 +22,7 @@ const Blog = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
             {blogPosts.map((post) => (
               <article key={post.id} className="group bg-card border border-border overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
-                <Link to={`/blog/${post.id}`} className="block relative h-64 overflow-hidden">
+                <Link to={localizePath(`/blog/${post.id}`, language)} className="block relative h-64 overflow-hidden">
                   <img 
                     src={post.image} 
                     alt={post.title} 
@@ -34,7 +37,7 @@ const Blog = () => {
                     <post.icon size={20} />
                     <span className="text-xs font-bold uppercase tracking-widest font-body">Experiência Bilene</span>
                   </div>
-                  <Link to={`/blog/${post.id}`}>
+                  <Link to={localizePath(`/blog/${post.id}`, language)}>
                     <h2 className="text-2xl font-bold mb-4 text-foreground group-hover:text-amber transition-colors">
                       {post.title}
                     </h2>
@@ -45,7 +48,7 @@ const Blog = () => {
                   <div className="pt-6 border-t border-border flex justify-between items-center">
                     <span className="text-xs text-muted-foreground font-body">Leitura de 3 min</span>
                     <Link 
-                      to={`/blog/${post.id}`} 
+                      to={localizePath(`/blog/${post.id}`, language)}
                       className="text-amber font-bold text-sm uppercase tracking-widest flex items-center gap-2 hover:gap-3 transition-all"
                     >
                       Ler Mais <ArrowRight size={16} />

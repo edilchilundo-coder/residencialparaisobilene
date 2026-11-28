@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Globe } from "lucide-react";
 import logo from "@/assets/logo.png";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePath } from "@/lib/localizedRoutes";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,18 +27,18 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/95 backdrop-blur-sm">
       <div className="container mx-auto px-6 flex items-center justify-between h-20">
         {/* Logo */}
-        <Link to="/" className="flex items-center h-full py-2">
+        <Link to={localizePath("/", language)} className="flex items-center h-full py-2">
           <img src={logo} alt="Residencial Paraíso Bilene" className="h-full w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
         <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
+      {navLinks.map((link) => (
             <Link
               key={link.path}
-              to={link.path}
+              to={localizePath(link.path, language)}
               className={`text-[10px] font-bold tracking-widest transition-colors ${
-                location.pathname === link.path
+                location.pathname === localizePath(link.path, language)
                   ? "text-amber border-b-2 border-amber pb-1"
                   : "text-primary-foreground/70 hover:text-primary-foreground"
               }`}
@@ -92,10 +93,10 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <Link
                 key={link.path}
-                to={link.path}
+                to={localizePath(link.path, language)}
                 onClick={() => setIsOpen(false)}
                 className={`text-sm font-semibold tracking-widest py-2 transition-colors ${
-                  location.pathname === link.path
+                  location.pathname === localizePath(link.path, language)
                     ? "text-amber"
                     : "text-primary-foreground/70 hover:text-primary-foreground"
                 }`}

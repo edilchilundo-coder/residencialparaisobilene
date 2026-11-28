@@ -5,17 +5,20 @@ import Layout from "@/components/Layout";
 import { blogPosts } from "./BlogData";
 import { ArrowLeft, Calendar, User, Share2 } from "lucide-react";
 import { useEffect } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { localizePath } from "@/lib/localizedRoutes";
 
 const BlogPost = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { language } = useLanguage();
   const post = blogPosts.find((p) => p.id === id);
 
   useEffect(() => {
     if (!post) {
-      navigate("/blog");
+      navigate(localizePath("/blog", language));
     }
-  }, [post, navigate]);
+  }, [post, navigate, language]);
 
   if (!post) return null;
 
@@ -24,7 +27,7 @@ const BlogPost = () => {
       <article className="pt-32 pb-20 bg-background">
         <div className="container mx-auto px-6 max-w-4xl">
           <Link 
-            to="/blog" 
+            to={localizePath("/blog", language)}
             className="inline-flex items-center gap-2 text-amber font-bold text-xs uppercase tracking-widest mb-8 hover:gap-3 transition-all"
           >
             <ArrowLeft size={16} /> Voltar ao Blog
