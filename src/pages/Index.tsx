@@ -27,7 +27,23 @@ const Index = () => {
   const [checkOut, setCheckOut] = useState("");
   const today = new Date().toISOString().split('T')[0];
 
-  const testimonials = [
+  const testimonials = language === "en" ? [
+    {
+      name: "Ricardo Santos",
+      text: "A fantastic experience! The T2 house is spacious and the pool is perfect for relaxing after the beach. Excellent service.",
+      rating: 5,
+    },
+    {
+      name: "Ana Paula",
+      text: "The best value in Bilene. I stayed in the suite and everything was spotless. The location is perfect.",
+      rating: 5,
+    },
+    {
+      name: "Carlos M.",
+      text: "Safe and peaceful. I travelled with my family and we felt at home. I highly recommend the T1 house for couples.",
+      rating: 5,
+    },
+  ] : [
     {
       name: "Ricardo Santos",
       text: "Experiência fantástica! A casa T2 é super espaçosa e a piscina é ótima para relaxar depois da praia. Atendimento nota 10.",
@@ -47,7 +63,7 @@ const Index = () => {
 
   const checkAvailability = () => {
     if (!checkIn || !checkOut || checkOut <= checkIn) {
-      toast.info("Selecione datas válidas de check-in e check-out.");
+      toast.info(t("search.error_dates"));
       return;
     }
 
@@ -138,7 +154,7 @@ const Index = () => {
       <section className="py-24 bg-gray-50">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Um vislumbre do paraíso</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">{t("home.galleryTitle")}</h2>
             <div className="w-12 h-1 bg-amber mx-auto" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-6xl mx-auto mb-12">
@@ -146,7 +162,7 @@ const Index = () => {
               <div key={i} className="aspect-square overflow-hidden rounded-sm shadow-sm group bg-neutral-100">
                 <img
                   src={img}
-                  alt="Galeria"
+                  alt={t("gallery.photos")}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
@@ -159,7 +175,7 @@ const Index = () => {
               to={localizePath("/galeria", language)}
               className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 font-bold uppercase tracking-widest text-xs hover:bg-amber hover:text-accent-foreground transition-all rounded-full shadow-lg"
             >
-              <Camera size={16} /> Ver Galeria Completa
+              <Camera size={16} /> {t("home.galleryLink")}
             </Link>
           </div>
         </div>
@@ -197,19 +213,20 @@ const Index = () => {
             <p className="text-gray-500 font-body">{t('home.blogDesc')}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {blogPosts.slice(0, 4).map((post) => (
-              <Link key={post.id} to={localizePath("/blog", language)} className="group bg-white border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
+            {blogPosts.slice(0, 4).map((post) => {
+              const content = language === "en" ? post.en : post;
+              return <Link key={post.id} to={localizePath("/blog", language)} className="group bg-white border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
                 <div className="relative h-48 overflow-hidden bg-neutral-100">
-                  <img src={post.image} alt={post.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                  <div className="absolute top-3 left-3 bg-amber text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest">{post.category}</div>
+                  <img src={post.image} alt={content.title} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <div className="absolute top-3 left-3 bg-amber text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest">{content.category}</div>
                 </div>
                 <div className="p-6">
-                  <h4 className="font-bold mb-3 text-gray-900 group-hover:text-amber transition-colors line-clamp-2 h-12">{post.title}</h4>
-                  <p className="text-xs text-gray-500 line-clamp-3 mb-4 font-body">{post.excerpt}</p>
-                  <span className="text-amber text-xs font-bold flex items-center gap-1">Ler Mais <ArrowRight size={12} /></span>
+                  <h4 className="font-bold mb-3 text-gray-900 group-hover:text-amber transition-colors line-clamp-2 h-12">{content.title}</h4>
+                  <p className="text-xs text-gray-500 line-clamp-3 mb-4 font-body">{content.excerpt}</p>
+                  <span className="text-amber text-xs font-bold flex items-center gap-1">{t("common.readMore")} <ArrowRight size={12} /></span>
                 </div>
-              </Link>
-            ))}
+              </Link>;
+            })}
           </div>
         </div>
       </section>

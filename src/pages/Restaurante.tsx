@@ -33,7 +33,7 @@ const Restaurante = () => {
             <div className="lg:w-1/2">
               <div className="flex items-center gap-2 text-amber mb-4">
                 <Star size={18} className="fill-amber" />
-                <span className="text-xs font-bold uppercase tracking-widest font-body">Experiência Gourmet</span>
+                <span className="text-xs font-bold uppercase tracking-widest font-body">{t("restaurant.experience")}</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">{t('restaurant.ambience')}</h2>
               <p className="text-muted-foreground text-base sm:text-lg leading-relaxed font-body mb-8">
@@ -45,8 +45,8 @@ const Restaurante = () => {
                     <Clock size={20} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm uppercase tracking-wider mb-1">Horário</h4>
-                    <p className="text-xs text-muted-foreground font-body">Pequeno-almoço: 07h - 10h<br />Almoço e Jantar: 12h - 22h</p>
+                    <h4 className="font-bold text-sm uppercase tracking-wider mb-1">{t("restaurant.hours")}</h4>
+                    <p className="text-xs text-muted-foreground font-body">{t("restaurant.breakfast")}<br />{t("restaurant.lunchDinner")}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -54,8 +54,8 @@ const Restaurante = () => {
                     <MapPin size={20} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm uppercase tracking-wider mb-1">Localização</h4>
-                    <p className="text-xs text-muted-foreground font-body">Piso Térreo, junto à piscina principal.</p>
+                      <h4 className="font-bold text-sm uppercase tracking-wider mb-1">{t("restaurant.location")}</h4>
+                      <p className="text-xs text-muted-foreground font-body">{t("restaurant.groundFloor")}</p>
                   </div>
                 </div>
               </div>
@@ -125,17 +125,15 @@ const Restaurante = () => {
       {/* CTA Section */}
       <section className="py-20 section-dark">
         <div className="container mx-auto px-6 text-center">
-          <h3 className="text-2xl sm:text-4xl font-bold mb-6">
-            Deseja reservar uma mesa?
-          </h3>
+          <h3 className="text-2xl sm:text-4xl font-bold mb-6">{t("restaurant.reserveTitle")}</h3>
           <p className="text-muted-foreground mb-10 max-w-xl mx-auto font-body">
-            Garanta o seu lugar para uma noite inesquecível com a melhor vista do Bilene.
+            {t("restaurant.reserveText")}
           </p>
           <a
             href="https://wa.me/258877302100"
             className="inline-block bg-amber text-accent-foreground px-10 py-4 font-bold uppercase tracking-widest text-sm hover:bg-amber-dark transition font-body"
           >
-            Reservar Mesa
+            {t("restaurant.reserveButton")}
           </a>
         </div>
       </section>

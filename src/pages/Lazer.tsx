@@ -24,8 +24,8 @@ const Lazer = () => {
   return (
     <Layout>
       <PageHeader 
-        title="Lazer & Bem-Estar" 
-        subtitle="Espaços desenhados para o seu relaxamento total" 
+        title={t("leisure.title")} 
+        subtitle={t("leisure.subtitle")} 
       />
 
       {/* Galeria de Lazer */}
@@ -35,24 +35,24 @@ const Lazer = () => {
             <div className="lg:w-1/2">
               <div className="flex items-center gap-2 text-amber mb-4">
                 <Sparkles size={18} />
-                <span className="text-xs font-bold uppercase tracking-widest font-body">Experiências Únicas</span>
+                <span className="text-xs font-bold uppercase tracking-widest font-body">{t("leisure.experience")}</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">Diversão & Relaxamento</h2>
+              <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">{t("leisure.sectionTitle")}</h2>
               <p className="text-muted-foreground text-base sm:text-lg leading-relaxed font-body mb-8">
-                Desde o nosso bar exclusivo até à área de discoteca para eventos especiais, oferecemos uma variedade de espaços para tornar a sua estadia inesquecível.
+                {t("leisure.description")}
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-amber">
                     <Music size={20} />
                   </div>
-                  <span className="text-sm font-bold font-body">Eventos & Música</span>
+                  <span className="text-sm font-bold font-body">{t("leisure.music")}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-amber">
                     <Coffee size={20} />
                   </div>
-                  <span className="text-sm font-bold font-body">Bar & Lounge</span>
+                  <span className="text-sm font-bold font-body">{t("leisure.bar")}</span>
                 </div>
               </div>
             </div>
@@ -64,7 +64,7 @@ const Lazer = () => {
                       <div className="overflow-hidden aspect-[4/3] bg-neutral-100 dark:bg-neutral-800">
                         <img
                           src={src}
-                          alt={`Lazer - Foto ${index + 1}`}
+                          alt={`${t("nav.leisure")} - ${t("common.photo")} ${index + 1}`}
                           loading={index === 0 ? "eager" : "lazy"}
                           decoding="async"
                           className="w-full h-full object-cover select-none pointer-events-none transform-gpu"
@@ -85,16 +85,16 @@ const Lazer = () => {
       <section className="py-20 section-dark">
         <div className="container mx-auto px-6 text-center">
           <h3 className="text-2xl sm:text-4xl font-bold mb-6">
-            O seu momento de paz espera por si
+            {t("leisure.ctaTitle")}
           </h3>
           <p className="text-muted-foreground mb-10 max-w-xl mx-auto font-body">
-            Na Residencial Paraíso Bilene, o lazer é levado a sério. Venha descobrir os nossos recantos favoritos.
+            {t("leisure.ctaDescription")}
           </p>
           <a
             href="https://wa.me/258877302100"
             className="inline-block bg-amber text-accent-foreground px-10 py-4 font-bold uppercase tracking-widest text-sm hover:bg-amber-dark transition font-body rounded-full shadow-lg"
           >
-            Reservar Estadia
+            {t("leisure.ctaButton")}
           </a>
         </div>
       </section>
